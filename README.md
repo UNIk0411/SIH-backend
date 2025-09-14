@@ -33,24 +33,26 @@ Smart contracts are deployed via **Remix IDE** on a blockchain (Polygon / Ethere
 ```bash
 git clone https://github.com/<your-username>/SIH-backend.git
 cd SIH-backend/backend
-
-2️. Install Dependencies
+```
+### 2️. Install Dependencies
+```bash
 npm install
-
-3️. Create .env file
+```
+### 3️. Create .env file
 
 Add the following values:
-
+```bash
 PORT=3001
 DATABASE_URL=postgresql://<user>:<password>@<host>:<port>/<database>
 PRIVATE_KEY=<your-wallet-private-key>
 RPC_URL=https://rpc-amoy.polygon.technology/
 CONTRACT_ADDRESS=<smart-contract-address>
-
-4️. Run Server
+```
+### 4️. Run Server
+```bash
 npm run dev
-
-🗄️ Database Setup
+```
+### 🗄️ Database Setup
 
 Create the users table:
 
@@ -70,14 +72,14 @@ Verify DB connection:
 
 node scripts/testDB.js
 
-🧪 API Testing
+### API Testing
 1. Register User
 curl.exe -X POST http://localhost:3001/api/register ^
   -H "Content-Type: application/json" ^
   -d "{\"email\":\"test@example.com\",\"name\":\"Test User\",\"nationality\":\"India\",\"phoneNumber\":\"+919876543210\"}"
 
 
-✅ Expected Response
+## Expected Response
 
 {
   "success": true,
@@ -93,13 +95,13 @@ curl.exe -X POST http://localhost:3001/api/register ^
 2. Search User by Email
 curl.exe -X GET "http://localhost:3001/api/user/email/test@example.com"
 
-🔗 Deploy Smart Contract with Remix IDE
+### 🔗 Deploy Smart Contract with Remix IDE
 
 Open Remix IDE
 .
 
 Create DigitalID.sol:
-
+```bash
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
@@ -126,7 +128,7 @@ contract DigitalID {
     }
 }
 
-
+```
 Compile → Deploy on Polygon Amoy Testnet.
 
 Copy the deployed Contract Address → put it into .env.
